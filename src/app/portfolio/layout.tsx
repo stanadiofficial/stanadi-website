@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Proiecte",
+  title: "Filme Imobiliare — Proiecte",
   description:
     "Portofoliul STANADI: filme de prezentare pentru proprietăți, agenții imobiliare și dezvoltatori.",
   alternates: {
     canonical: "/portfolio/",
   },
   openGraph: {
-    title: "Proiecte | STANADI",
+    title: "Filme Imobiliare — Proiecte | STANADI",
     description:
       "Portofoliul STANADI: filme de prezentare pentru proprietăți, agenții imobiliare și dezvoltatori.",
     url: "/portfolio/",
