@@ -34,15 +34,20 @@ const copy = {
     realEstate: "Imobiliare",
     architecture: "Arhitectură",
     commercial: "Comercial",
-    why: "De ce funcționează video-ul imobiliar",
-    whyTitle: "Mai multă claritate înainte de vizionare.",
-    whyText:
-      "Un film bun nu înlocuiește o vizionare. Elimină vizionările care nu aveau rost și îi ajută pe cei interesați să vină mai bine informați.",
+
+    why: "Avantajele unui video imobiliar",
+    whyTitle: "O imagine clară pentru clienții dumneavoastră.",
+    whyText: [
+      "Obțineți un avantaj real în piață, oferind o imagine detaliată a imobilului.",
+      "Câștigați timp și încredere.",
+      "Reduceți drastic numărul de clienți nehotărâți și comenzi anulate.",
+    ],
+
     packages: [
       {
         name: "Film proprietate",
         description:
-          "Un film clar de prezentare, construit pentru ca un cumpărător să înțeleagă proprietatea înainte de vizionare.",
+          "Un film clar de prezentare, construit pentru ca un cumpărător să înțeleagă proprietatea înainte de achiziție.",
       },
       {
         name: "Film + dronă",
@@ -66,6 +71,7 @@ const copy = {
     heroPlaceholder: "Video principal — placeholder",
     imagePlaceholder: "Imagine proiect — placeholder",
   },
+
   en: {
     heroLabel: "Property films for agencies and developers",
     heroTitle: "Know what you're visiting before you get in the car.",
@@ -90,8 +96,9 @@ const copy = {
     commercial: "Commercial",
     why: "Why property video works",
     whyTitle: "More clarity before the viewing.",
-    whyText:
+    whyText: [
       "A good property film does not replace a viewing. It removes unnecessary ones and helps interested buyers arrive better informed.",
+    ],
     packages: [
       {
         name: "Property film",
@@ -120,6 +127,7 @@ const copy = {
     heroPlaceholder: "Hero video — placeholder",
     imagePlaceholder: "Project image — placeholder",
   },
+
   fr: {
     heroLabel: "Films immobiliers pour agences et promoteurs",
     heroTitle: "Sachez ce que vous allez visiter avant de prendre la voiture.",
@@ -144,8 +152,9 @@ const copy = {
     commercial: "Commercial",
     why: "Pourquoi la vidéo immobilière fonctionne",
     whyTitle: "Plus de clarté avant la visite.",
-    whyText:
+    whyText: [
       "Un bon film immobilier ne remplace pas une visite. Il évite les visites inutiles et aide les acheteurs intéressés à arriver mieux informés.",
+    ],
     packages: [
       {
         name: "Film immobilier",
@@ -318,9 +327,11 @@ export default function HomePage() {
               {t.whyTitle}
             </h2>
 
-            <p className="mt-7 max-w-lg text-sm leading-7 text-[#5f5f5f] md:text-base">
-              {t.whyText}
-            </p>
+            <div className="mt-7 max-w-lg space-y-2 text-sm leading-7 text-[#5f5f5f] md:text-base">
+              {t.whyText.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
           </div>
 
           <div className="border-t border-black/10">
@@ -354,6 +365,7 @@ export default function HomePage() {
               <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[#6d6d6d] md:text-xs">
                 {t.contact}
               </p>
+
               <h2 className="max-w-3xl font-display text-5xl font-light leading-[0.98] tracking-tight sm:text-6xl md:text-7xl">
                 {t.contactTitle}
               </h2>

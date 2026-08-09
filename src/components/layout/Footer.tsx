@@ -5,19 +5,19 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 const copy = {
   ro: {
-    line: "Filme de prezentare pentru proprietăți, agenții și dezvoltatori.",
+    line: "Servicii foto/video de prezentare pentru proprietari, agenții și dezvoltatori.",
     projects: "Proiecte",
     contact: "Contact",
     rights: "Toate drepturile rezervate.",
   },
   en: {
-    line: "Property films for agencies, developers and selected properties.",
+    line: "Photo/video presentation services for property owners, agencies and developers.",
     projects: "Projects",
     contact: "Contact",
     rights: "All rights reserved.",
   },
   fr: {
-    line: "Films immobiliers pour agences, promoteurs et biens sélectionnés.",
+    line: "Services photo/vidéo de présentation pour propriétaires, agences et promoteurs.",
     projects: "Projets",
     contact: "Contact",
     rights: "Tous droits réservés.",
@@ -42,17 +42,25 @@ export function Footer() {
           </div>
 
           <nav className="flex flex-wrap gap-x-7 gap-y-3 text-xs uppercase tracking-[0.16em] text-white/70">
-            <Link href="/portfolio/" className="transition-colors hover:text-white">
+            <Link
+              href="/portfolio/"
+              className="transition-colors hover:text-white"
+            >
               {t.projects}
             </Link>
-            <Link href="/contact/" className="transition-colors hover:text-white">
+            <Link
+              href="/contact/"
+              className="transition-colors hover:text-white"
+            >
               {t.contact}
             </Link>
           </nav>
         </div>
 
         <div className="flex flex-col gap-2 pt-7 text-[10px] uppercase tracking-[0.14em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} STANADI. {t.rights}</p>
+          <p>
+            © {new Date().getFullYear()} STANADI. {t.rights}
+          </p>
           <p>Property video production</p>
         </div>
       </div>
