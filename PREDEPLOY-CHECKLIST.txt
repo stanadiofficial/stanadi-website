@@ -1,0 +1,38 @@
+STANADI — PRE-DEPLOY CHECKLIST
+
+1. Copy this update over the existing stanadi-website folder and replace matching files.
+
+2. In VS Code terminal, from the stanadi-website folder, run:
+   npm run typecheck
+   npm run lint
+   npm run build
+
+3. Expected:
+   - typecheck finishes with no errors
+   - lint finishes with no errors
+   - build finishes successfully
+   - the `out` folder is regenerated
+
+4. After the build, test locally again:
+   npm run dev
+
+   Check:
+   http://localhost:3000/
+   http://localhost:3000/portfolio/
+   http://localhost:3000/portfolio/project-01/
+   http://localhost:3000/contact/
+   http://localhost:3000/ceva-care-nu-exista/
+
+5. Cloudflare Pages settings remain:
+   Framework preset: Next.js (Static HTML Export)
+   Build command: npx next build
+   Build output directory: out
+   Production branch: main
+
+6. Before the final public launch, replace the placeholder project text/media.
+   The technical structure can stay unchanged.
+
+Notes:
+- /about and /services are legacy paths and are redirected to the homepage by public/_redirects.
+- Contact remains email-first through hello.stanadi@gmail.com.
+- Project pages now have static route generation and project-specific SEO metadata.

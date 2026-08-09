@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { PageHero } from "@/components/layout/PageHero";
+import { ContactPageClient } from "@/components/contact/ContactPageClient";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a cinematic real estate or commercial film project with STANADI.",
+  description:
+    "Trimite detaliile proprietății sau proiectului imobiliar către STANADI. Răspuns în maximum 24 de ore.",
+  alternates: {
+    canonical: "/contact/",
+  },
+  openGraph: {
+    title: "Contact | STANADI",
+    description:
+      "Trimite detaliile proprietății sau proiectului imobiliar către STANADI. Răspuns în maximum 24 de ore.",
+    url: "/contact/",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Contact"
-        title="Tell us about your space"
-        description="New development, listing campaign, or brand launch — we'd love to hear the brief."
-      />
-      <ContactSection />
-    </>
-  );
+  return <ContactPageClient />;
 }

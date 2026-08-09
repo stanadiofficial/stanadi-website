@@ -1,52 +1,20 @@
-import type { Metadata } from "next";
-import { FadeIn } from "@/components/ui/motion-primitives";
-import { PageHero } from "@/components/layout/PageHero";
-import { services } from "@/lib/content";
-
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Luxury real estate films, commercial production, architecture storytelling, and post finishing by STANADI.",
-};
+import Link from "next/link";
 
 export default function ServicesPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Services"
-        title="End-to-end cinematic production"
-        description="Structured for developers, agencies, and brands who expect precision on set and in post."
-      />
-
-      <section className="section-padding">
-        <div className="container-narrow space-y-16 md:space-y-24">
-          {services.map((service, index) => (
-            <FadeIn key={service.id} delay={index}>
-              <article className="border-t border-white/10 pt-12 first:border-t-0 first:pt-0">
-                <p className="eyebrow text-stanadi-silver">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-4 font-display text-3xl font-light md:text-4xl">
-                  {service.title}
-                </h2>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-stanadi-silver">
-                  {service.summary}
-                </p>
-                <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                  {service.details.map((detail) => (
-                    <li
-                      key={detail}
-                      className="border border-white/10 px-5 py-4 text-sm text-stanadi-mist"
-                    >
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </FadeIn>
-          ))}
-        </div>
-      </section>
-    </>
+    <div className="min-h-[75vh] bg-[#f7f5f2] px-5 pb-24 pt-36 text-[#161616] sm:px-6 md:px-10 md:pt-44 lg:px-16">
+      <div className="mx-auto max-w-7xl border-t border-black/10 pt-10">
+        <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#6d6d6d]">STANADI</p>
+        <h1 className="mt-5 max-w-3xl font-display text-5xl font-light leading-[0.98] sm:text-6xl md:text-7xl">
+          Pachetele sunt acum pe pagina principală.
+        </h1>
+        <p className="mt-7 max-w-xl text-sm leading-7 text-[#5f5f5f] md:text-base">
+          Am păstrat oferta într-un singur loc, pentru ca informația să fie mai simplă și mai ușor de parcurs.
+        </p>
+        <Link href="/" className="mt-10 inline-flex border-b border-black pb-1 text-xs font-medium uppercase tracking-[0.18em]">
+          Vezi pachetele
+        </Link>
+      </div>
+    </div>
   );
 }

@@ -1,58 +1,59 @@
+"use client";
+
 import Link from "next/link";
-import { navLinks, siteConfig } from "@/lib/content";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+
+const copy = {
+  ro: {
+    line: "Filme de prezentare pentru proprietăți, agenții și dezvoltatori.",
+    projects: "Proiecte",
+    contact: "Contact",
+    rights: "Toate drepturile rezervate.",
+  },
+  en: {
+    line: "Property films for agencies, developers and selected properties.",
+    projects: "Projects",
+    contact: "Contact",
+    rights: "All rights reserved.",
+  },
+  fr: {
+    line: "Films immobiliers pour agences, promoteurs et biens sélectionnés.",
+    projects: "Projets",
+    contact: "Contact",
+    rights: "Tous droits réservés.",
+  },
+} as const;
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const { language } = useLanguage();
+  const t = copy[language];
 
   return (
-    <footer className="border-t border-white/10 bg-stanadi-charcoal">
-      <div className="section-padding !py-16">
-        <div className="container-wide grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
-            <p className="text-lg font-medium uppercase tracking-wide">
-              {siteConfig.name}
+    <footer className="bg-[#161616] px-5 py-10 text-[#f7f5f2] sm:px-6 sm:py-12 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.32em]">
+              STANADI
             </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-stanadi-silver">
-              {siteConfig.description}
+            <p className="mt-4 max-w-md text-sm leading-7 text-white/60">
+              {t.line}
             </p>
           </div>
 
-          <div>
-            <p className="eyebrow mb-4">Navigate</p>
-            <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-stanadi-mist transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="eyebrow mb-4">Contact</p>
-            <ul className="space-y-3 text-sm text-stanadi-mist">
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {siteConfig.email}
-                </a>
-              </li>
-              <li>{siteConfig.phone}</li>
-              <li>{siteConfig.location}</li>
-            </ul>
-          </div>
+          <nav className="flex flex-wrap gap-x-7 gap-y-3 text-xs uppercase tracking-[0.16em] text-white/70">
+            <Link href="/portfolio/" className="transition-colors hover:text-white">
+              {t.projects}
+            </Link>
+            <Link href="/contact/" className="transition-colors hover:text-white">
+              {t.contact}
+            </Link>
+          </nav>
         </div>
 
-        <div className="container-wide mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-stanadi-silver md:flex-row md:items-center md:justify-between">
-          <p>© {year} {siteConfig.name}. All rights reserved.</p>
-          <p className="uppercase tracking-cinematic">Cinematic production</p>
+        <div className="flex flex-col gap-2 pt-7 text-[10px] uppercase tracking-[0.14em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} STANADI. {t.rights}</p>
+          <p>Property video production</p>
         </div>
       </div>
     </footer>

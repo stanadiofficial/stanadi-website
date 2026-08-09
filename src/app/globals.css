@@ -3,22 +3,53 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --muted: #a3a3a3;
-  --border: rgba(255, 255, 255, 0.12);
+  --background: #f7f5f2;
+  --foreground: #161616;
+  --muted: #6d6d6d;
+  --border: #e3dfd9;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
-  @apply bg-stanadi-black text-stanadi-white antialiased;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 ::selection {
-  @apply bg-white text-stanadi-black;
+  background: #161616;
+  color: #f7f5f2;
 }
 
 @layer utilities {
@@ -26,42 +57,130 @@ body {
     text-wrap: balance;
   }
 
+  /*
+    Păstrăm clasa pentru compatibilitate cu componentele existente,
+    dar eliminăm textura de film din vechiul design.
+  */
   .grain {
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    display: none;
   }
 
   .cinematic-vignette {
-    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.65);
+    box-shadow: none;
   }
 }
 
 @layer components {
   .section-padding {
-    @apply px-6 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40;
+    @apply px-5 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-16 lg:py-32;
   }
 
   .container-narrow {
-    @apply mx-auto max-w-6xl;
+    @apply mx-auto w-full max-w-5xl;
   }
 
   .container-wide {
-    @apply mx-auto max-w-7xl;
+    @apply mx-auto w-full max-w-7xl;
   }
 
   .eyebrow {
-    @apply text-[10px] font-medium uppercase tracking-cinematic text-stanadi-silver md:text-xs;
+    @apply text-[10px] font-medium uppercase tracking-[0.18em] md:text-xs;
+    color: var(--muted);
   }
 
   .heading-display {
-    @apply font-display text-4xl font-light tracking-tight text-stanadi-white md:text-5xl lg:text-6xl;
+    @apply font-display text-4xl font-light leading-[1.05] tracking-tight md:text-5xl lg:text-6xl;
+    color: var(--foreground);
   }
 
   .link-underline {
-    @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100;
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+@layer components {
+  .form-control {
+    @apply w-full border-0 border-b border-black/20 bg-transparent px-0 py-3 text-base text-[#161616] outline-none transition-colors focus:border-black;
+  }
+}
+
+/* Mobile and accessibility hardening */
+html,
+body {
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #161616;
+  outline-offset: 4px;
+}
+
+p,
+h1,
+h2,
+h3,
+a {
+  overflow-wrap: break-word;
+}
+
+
+/* Responsive quality layer */
+@media (max-width: 639px) {
+  body {
+    font-size: 16px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .form-control {
+    min-height: 48px;
+  }
+
+  textarea.form-control {
+    min-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

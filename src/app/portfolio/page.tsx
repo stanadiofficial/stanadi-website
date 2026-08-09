@@ -1,55 +1,93 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { FadeIn } from "@/components/ui/motion-primitives";
-import { PageHero } from "@/components/layout/PageHero";
-import { portfolioItems } from "@/lib/content";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Selected cinematic real estate and commercial film productions by STANADI.",
-};
+import Link from "next/link";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { projects } from "@/lib/projects";
+
+const copy = {
+  ro: {
+    eyebrow: "Portofoliu",
+    title: "Toate proiectele.",
+    intro:
+      "Aici vor fi toate proiectele STANADI. Fiecare proiect va avea propria pagină cu film, imagini și informațiile relevante.",
+    view: "Vezi proiectul",
+  },
+  en: {
+    eyebrow: "Portfolio",
+    title: "All projects.",
+    intro:
+      "This is where all STANADI projects will live. Each project will have its own page with film, images and relevant information.",
+    view: "View project",
+  },
+  fr: {
+    eyebrow: "Portfolio",
+    title: "Tous les projets.",
+    intro:
+      "Tous les projets STANADI seront présentés ici. Chaque projet aura sa propre page avec film, images et informations utiles.",
+    view: "Voir le projet",
+  },
+} as const;
 
 export default function PortfolioPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Portfolio"
-        title="Work that moves at the pace of luxury"
-        description="Property films, architecture pieces, and brand stories — each built with cinematic intent."
-      />
+  const { language } = useLanguage();
+  const t = copy[language];
 
-      <section className="section-padding">
-        <div className="container-wide">
-          <div className="grid gap-8 md:grid-cols-2">
-            {portfolioItems.map((item, index) => (
-              <FadeIn key={item.slug} delay={index % 4}>
-                <article className="group overflow-hidden border border-white/10 bg-stanadi-charcoal">
-                  <div className="relative aspect-video overflow-hidden">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                  <div className="p-8 md:p-10">
-                    <p className="eyebrow text-stanadi-silver">
-                      {item.category} · {item.year}
-                    </p>
-                    <h2 className="mt-3 font-display text-3xl font-light">
-                      {item.title}
-                    </h2>
-                    <p className="mt-4 text-sm leading-relaxed text-stanadi-silver md:text-base">
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-              </FadeIn>
-            ))}
+  return (
+    <div className="min-h-screen bg-[#f7f5f2] text-[#161616]">
+      <section className="px-5 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-32 md:px-10 md:pb-20 md:pt-40 lg:px-16">
+        <div className="mx-auto max-w-7xl border-b border-black/10 pb-12 md:pb-16">
+          <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[#6d6d6d] md:text-xs">
+            {t.eyebrow}
+          </p>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <h1 className="font-display text-[2.75rem] font-light leading-[0.98] tracking-tight min-[390px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
+              {t.title}
+            </h1>
+            <p className="max-w-md text-sm leading-7 text-[#5f5f5f] md:text-base lg:justify-self-end">
+              {t.intro}
+            </p>
           </div>
         </div>
       </section>
-    </>
+
+      <section className="px-5 pb-20 sm:px-6 sm:pb-24 md:px-10 md:pb-32 lg:px-16">
+        <div className="mx-auto grid max-w-7xl gap-x-6 gap-y-12 sm:grid-cols-2 md:gap-y-14">
+          {projects.map((project, index) => (
+            <article
+              key={project.slug}
+              className={index % 3 === 0 ? "sm:col-span-2" : ""}
+            >
+              <Link href={`/portfolio/${project.slug}/`} className="group block">
+                <div
+                  className={`overflow-hidden bg-[#d8d4ce] ${
+                    index % 3 === 0 ? "aspect-[16/8]" : "aspect-[4/3]"
+                  }`}
+                >
+                  <div className="flex h-full items-center justify-center px-6 text-center transition-transform duration-500 group-hover:scale-[1.015]">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#6d6d6d]">
+                      {project.title[language]} — cover
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-2 border-t border-black/10 pt-4 min-[430px]:grid-cols-[1fr_auto] min-[430px]:gap-3">
+                  <div>
+                    <h2 className="font-display text-2xl font-light md:text-3xl">
+                      {project.title[language]}
+                    </h2>
+                    <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-[#6d6d6d]">
+                      {project.category[language]} · {project.location[language]}
+                    </p>
+                  </div>
+                  <p className="text-xs uppercase tracking-[0.14em] text-[#6d6d6d] sm:text-right">
+                    {t.view}
+                  </p>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

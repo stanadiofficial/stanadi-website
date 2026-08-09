@@ -1,11 +1,12 @@
 export const siteConfig = {
   name: "STANADI",
-  tagline: "Cinematic Real Estate & Commercial Films",
+  tagline: "Filme imobiliare pentru decizii mai bine informate",
   description:
-    "Premium video production crafting cinematic stories for luxury real estate, architecture, and commercial brands.",
-  email: "hello@stanadi.com",
-  phone: "+1 (555) 012-3456",
-  location: "Los Angeles · Worldwide",
+    "STANADI creează filme de prezentare pentru agenții imobiliare și dezvoltatori, pentru mai puține vizionări inutile și cumpărători mai bine informați.",
+  email: "hello.stanadi@gmail.com",
+  phone: "",
+  location: "România",
+  url: "https://stanadi.com",
 };
 
 export const navLinks = [
