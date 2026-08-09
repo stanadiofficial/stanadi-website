@@ -13,10 +13,12 @@ const projectData = [
 
 const copy = {
   ro: {
-    heroLabel: "Filme pentru agenții imobiliare și dezvoltatori",
+    heroLabel: "Servicii Foto/Video pentru agenții imobiliare și dezvoltatori",
     heroTitle: "Știi ce mergi să vezi înainte să te urci în mașină.",
     heroText:
-      "Creăm filme de prezentare care îi ajută pe cumpărători să înțeleagă proprietatea înainte de prima vizionare.",
+      "Servicii foto/video de prezentare a imobilului destinat pentru vânzare/închiriere, care îi ajută pe cumpărători să înțeleagă proprietatea înainte de achiziționare.",
+    heroAudience:
+      "Ajutăm deopotrivă cumpărători și vânzători particulari, agenții imobiliare și dezvoltatori.",
     benefits: [
       "Mai puține vizionări inutile.",
       "Cumpărători mai bine informați.",
@@ -73,10 +75,12 @@ const copy = {
   },
 
   en: {
-    heroLabel: "Property films for agencies and developers",
+    heroLabel: "Photo/Video services for real estate agencies and developers",
     heroTitle: "Know what you're visiting before you get in the car.",
     heroText:
-      "We create property films that help buyers understand a home before the first viewing.",
+      "Photo/video presentation services for properties intended for sale or rent, helping buyers understand the property before purchase.",
+    heroAudience:
+      "We help private buyers and sellers, real estate agencies and developers alike.",
     benefits: [
       "Fewer unnecessary viewings.",
       "Better informed buyers.",
@@ -94,16 +98,18 @@ const copy = {
     realEstate: "Real Estate",
     architecture: "Architecture",
     commercial: "Commercial",
-    why: "Why property video works",
-    whyTitle: "More clarity before the viewing.",
+    why: "Advantages of real estate video",
+    whyTitle: "A clear picture for your clients.",
     whyText: [
-      "A good property film does not replace a viewing. It removes unnecessary ones and helps interested buyers arrive better informed.",
+      "Gain a real advantage in the market by offering a detailed view of the property.",
+      "Save time and build trust.",
+      "Drastically reduce the number of hesitant clients and cancelled deals.",
     ],
     packages: [
       {
         name: "Property film",
         description:
-          "A clear property presentation designed to help a buyer understand the home before visiting.",
+          "A clear property presentation designed to help a buyer understand the property before purchase.",
       },
       {
         name: "Film + drone",
@@ -129,10 +135,12 @@ const copy = {
   },
 
   fr: {
-    heroLabel: "Films immobiliers pour agences et promoteurs",
+    heroLabel: "Services photo/vidéo pour agences immobilières et promoteurs",
     heroTitle: "Sachez ce que vous allez visiter avant de prendre la voiture.",
     heroText:
-      "Nous créons des films immobiliers qui aident les acheteurs à comprendre un bien avant la première visite.",
+      "Services photo/vidéo de présentation de biens destinés à la vente ou à la location, afin d’aider les acheteurs à comprendre le bien avant l’achat.",
+    heroAudience:
+      "Nous accompagnons aussi bien les acheteurs et vendeurs particuliers que les agences immobilières et les promoteurs.",
     benefits: [
       "Moins de visites inutiles.",
       "Des acheteurs mieux informés.",
@@ -150,16 +158,18 @@ const copy = {
     realEstate: "Immobilier",
     architecture: "Architecture",
     commercial: "Commercial",
-    why: "Pourquoi la vidéo immobilière fonctionne",
-    whyTitle: "Plus de clarté avant la visite.",
+    why: "Les avantages d’une vidéo immobilière",
+    whyTitle: "Une image claire pour vos clients.",
     whyText: [
-      "Un bon film immobilier ne remplace pas une visite. Il évite les visites inutiles et aide les acheteurs intéressés à arriver mieux informés.",
+      "Obtenez un véritable avantage sur le marché en offrant une vue détaillée du bien.",
+      "Gagnez du temps et inspirez confiance.",
+      "Réduisez fortement le nombre de clients indécis et de transactions annulées.",
     ],
     packages: [
       {
         name: "Film immobilier",
         description:
-          "Une présentation claire du bien pour aider l’acheteur à le comprendre avant la visite.",
+          "Une présentation claire du bien pour aider l’acheteur à le comprendre avant l’achat.",
       },
       {
         name: "Film + drone",
@@ -214,6 +224,10 @@ export default function HomePage() {
               <div className="lg:justify-self-end">
                 <p className="max-w-md text-sm leading-7 text-[#5f5f5f] md:text-base">
                   {t.heroText}
+                </p>
+
+                <p className="mt-4 max-w-md text-sm leading-7 text-[#5f5f5f] md:text-base">
+                  {t.heroAudience}
                 </p>
 
                 <div className="mt-6 space-y-1 text-sm leading-7">
